@@ -6,7 +6,7 @@ import { bind } from '../src/project.js';
 import { binary } from '../src/runner.js';
 import { buildServer } from '../src/mcp.js';
 
-const help = 'duet-guard <preview|config|mcp> --root ABSOLUTE_GIT_ROOT --include src [--include FILE] [--as antigravity|codex --bin ABSOLUTE_PEER_CLI] [--patches] [--expect COMMIT]';
+const help = 'antigravity-codex-bridge <preview|config|mcp> --root ABSOLUTE_GIT_ROOT --include src [--include FILE] [--as antigravity|codex --bin ABSOLUTE_PEER_CLI] [--patches] [--expect COMMIT]';
 async function main() {
   const { positionals, values: v } = parseArgs({ allowPositionals: true, options: {
     root: { type: 'string' }, include: { type: 'string', multiple: true }, expect: { type: 'string' },
@@ -31,9 +31,9 @@ async function main() {
       ...v.include.map(p => '--include=' + p), '--expect', project.commit,
       '--as', v.as, '--bin', bin, ...(v.patches ? ['--patches'] : [])];
     if (v.as === 'antigravity') {
-      console.log(JSON.stringify({ mcpServers: { duet_guard: { command: process.execPath, args } } }, null, 2));
+      console.log(JSON.stringify({ mcpServers: { antigravity_codex_bridge: { command: process.execPath, args } } }, null, 2));
     } else {
-      console.log(['[mcp_servers.duet_guard]', 'command = ' + JSON.stringify(process.execPath),
+      console.log(['[mcp_servers.antigravity_codex_bridge]', 'command = ' + JSON.stringify(process.execPath),
         'args = ' + JSON.stringify(args), 'default_tools_approval_mode = "prompt"'].join('\n'));
     }
     return;

@@ -2,7 +2,7 @@ import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
-const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'duet-guard-clean-'));
+const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'antigravity-codex-bridge-clean-'));
 try {
   for (const file of ['bin','src','scripts','test','package.json','package-lock.json','LICENSE']) {
     fs.cpSync(file, path.join(dir, file), { recursive: true });

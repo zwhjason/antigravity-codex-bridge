@@ -1,4 +1,6 @@
-# Duet Guard 中文使用说明
+# Antigravity ↔ Codex 双向协作桥接器
+
+在 Antigravity 中请 Codex 审查代码、生成补丁，或在 Codex 中请 Antigravity 分析问题、制定方案。
 
 基于 [RealFoye/Duet 0.9.0](https://github.com/RealFoye/codex-antigravity-duet/tree/17adca6319bcaba3c04e6da278b790c1c6c78d80) 的非官方精简分支，沿用 [MIT 许可证](LICENSE)。默认只做审阅。服务端不读取 Antigravity 桌面服务令牌，不自动批准工具、不自动安装或修改全局配置。
 
@@ -14,8 +16,8 @@
 准备 Node.js 22.13 以上、npm、Git 和已登录的对端 CLI。用独立的普通用户账户和无敏感数据的 Git 仓库测试。以下命令用于 Windows PowerShell，先将示例路径替换为实际路径。
 
 ```powershell
-git clone https://github.com/zwhjason/duet-guard.git
-Set-Location duet-guard
+git clone https://github.com/zwhjason/antigravity-codex-bridge.git
+Set-Location antigravity-codex-bridge
 npm ci --ignore-scripts
 npm test
 $project = 'D:\Projects\demo'
@@ -34,7 +36,7 @@ node bin/duet.js config --as antigravity --root $project --include src --bin (Ge
 node bin/duet.js config --as codex --root $project --include src --bin (Get-Command agy.exe).Source
 ```
 
-命令只打印配置。把需要的 `duet_guard` 条目合并到对应客户端的项目级 MCP 配置，保留原有配置并开启逐次确认。若客户端只支持全局配置，请在独立用户或隔离环境中只打开这一项目。重新加载客户端。若找不到命令，可手动传入可信的绝对可执行文件路径。Windows 支持原生 exe 和受信任的 Node CLI 入口文件，不支持 cmd、bat 和 ps1 包装器。
+命令只打印配置。把需要的 `antigravity_codex_bridge` 条目合并到对应客户端的项目级 MCP 配置，保留原有配置并开启逐次确认。若客户端只支持全局配置，请在独立用户或隔离环境中只打开这一项目。重新加载客户端。若找不到命令，可手动传入可信的绝对可执行文件路径。Windows 支持原生 exe 和受信任的 Node CLI 入口文件，不支持 cmd、bat 和 ps1 包装器。
 
 生成的配置固定启动时要核对的提交号。项目换了提交，已启动的服务仍处理旧快照。需要重新预览、生成配置并重启服务。版本化程序路径变更后也需重新生成。
 

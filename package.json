@@ -1,6 +1,6 @@
 {
-  "name": "duet-guard",
-  "version": "0.1.0",
+  "name": "antigravity-codex-bridge",
+  "version": "0.1.1",
   "description": "Project-scoped Codex and Antigravity handoffs, based on Duet 0.9.0",
   "private": true,
   "type": "module",
@@ -9,7 +9,7 @@
     "node": ">=22.13.0"
   },
   "bin": {
-    "duet-guard": "bin/duet.js"
+    "antigravity-codex-bridge": "bin/duet.js"
   },
   "scripts": {
     "test": "node --test test/*.test.js && node scripts/privacy-audit.mjs",

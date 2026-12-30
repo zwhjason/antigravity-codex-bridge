@@ -80,7 +80,7 @@ function verifyTree(root, include) {
   visit(root, '');
 }
 export async function inSnapshot(project, patch, run) {
-  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'duet-guard-'));
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'antigravity-codex-bridge-'));
   try {
     const base = path.join(tmp, 'base'), task = path.join(tmp, 'task');
     for (const dir of [base, task]) fs.mkdirSync(dir, { mode: 0o700 });

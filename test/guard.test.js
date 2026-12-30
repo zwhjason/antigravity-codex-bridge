@@ -44,7 +44,7 @@ test('scope rejects traversal, hidden files, unknown paths and subdirectory root
 test('config only prints a pinned definition, without changing the host', () => {
   const args = [cli,'config','--root',root,'--include','src','--bin',bin,'--as'];
   const rendered = as => execFileSync(process.execPath,[...args,as],{ encoding:'utf8' });
-  const def = JSON.parse(rendered('antigravity')).mcpServers.duet_guard;
+  const def = JSON.parse(rendered('antigravity')).mcpServers.antigravity_codex_bridge;
   assert.ok(def.args.includes(project.commit));
   assert.ok(!def.args.includes('--patches'));
   assert.match(rendered('codex'),/default_tools_approval_mode = "prompt"/);

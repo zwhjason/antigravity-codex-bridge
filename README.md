@@ -1,4 +1,6 @@
-# Duet Guard
+# Antigravity ↔ Codex Bridge
+
+Delegate tasks in either direction over MCP. Ask Codex for a code review or a proposed patch from Antigravity, or ask Antigravity for a plan from Codex.
 
 [中文快速上手](README.zh-CN.md) · [Security model](SECURITY.md) · [Setup notes](docs/AGENT_START.md)
 
@@ -16,8 +18,8 @@ One server process owns one repository snapshot. The host supplies a question. I
 Use **Node.js 22.13+**, npm, Git and a signed-in, compatible worker CLI. The commands below are PowerShell examples. Use the actual absolute Git project root, a clean dedicated test account, and trusted programs. Keep the bridge outside the project. Only the selected, committed files are provided to a worker.
 
 ```powershell
-git clone https://github.com/zwhjason/duet-guard.git
-Set-Location duet-guard
+git clone https://github.com/zwhjason/antigravity-codex-bridge.git
+Set-Location antigravity-codex-bridge
 npm ci --ignore-scripts
 npm test
 $project = 'D:\Projects\demo'
