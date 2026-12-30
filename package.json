@@ -1,0 +1,25 @@
+{
+  "name": "duet-guard",
+  "version": "0.1.0",
+  "description": "Project-scoped Codex and Antigravity handoffs, based on Duet 0.9.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "bin": {
+    "duet-guard": "bin/duet.js"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js && node scripts/privacy-audit.mjs",
+    "clean-install": "node scripts/clean-install.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "zod": "4.6.7"
+  },
+  "overrides": {
+    "hono": "4.13.26"
+  }
+}
